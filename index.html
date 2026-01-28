@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>암웨이 ABO 번호 확인</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+
+    h2 {
+      margin-bottom: 5px;
+    }
+
+    .guide {
+      margin-bottom: 15px;
+      color: #555;
+    }
+
+    input {
+      padding: 10px;
+      width: 220px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      margin-left: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 상단 문구 -->
+  <h2>암웨이 ABO 번호 확인</h2>
+  <div class="guide">확인을 누르세요. ABO번호가 보이고, 자동 복사됩니다.</div>
+
+  <!-- 입력 영역 -->
+  <input id="abo" placeholder="ABO 번호" readonly />
+  <button id="copyBtn" onclick="copyAbo()">확인</button>
+
+  <script>
+    function copyAbo() {
+      const input = document.getElementById("abo");
+      const button = document.getElementById("copyBtn");
+
+      const aboNumber = "7016286801";
+
+      // 입력창에 번호 표시
+      input.value = aboNumber;
+
+      // 클립보드 자동 복사
+      navigator.clipboard.writeText(aboNumber);
+
+      // 버튼 텍스트 변경
+      button.innerText = "복사됨";
+    }
+  </script>
+
+</body>
+</html>
